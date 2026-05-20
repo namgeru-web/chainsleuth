@@ -1,0 +1,44 @@
+# ChainSleuth Configuration
+
+mimo:
+  api_key: "${MIMO_API_KEY}"
+  model: "mimo-v2.5-pro"
+  base_url: "https://api.mimo.xiaomi.com/v1"
+  max_tokens: 4096
+  temperature: 0.3
+
+chains:
+  solana:
+    rpc: "https://api.mainnet-beta.solana.com"
+    explorer_api: "https://api.solscan.io"
+  ethereum:
+    rpc: "https://eth.llamarpc.com"
+    explorer_api: "https://api.etherscan.io/api"
+  bsc:
+    rpc: "https://bsc-dataseed.binance.org"
+    explorer_api: "https://api.bscscan.com/api"
+
+cluster:
+  min_cluster_size: 3
+  correlation_threshold: 0.7
+  temporal_window_seconds: 60
+
+rug:
+  sensitivity: 0.7
+  min_confidence: 0.6
+  alert_threshold: 60
+
+tracer:
+  max_hops: 10
+  min_amount_usd: 100
+  track_mixers: true
+  track_bridges: true
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+
+database:
+  url: "postgresql://localhost/chainsleuth"
+  redis: "redis://localhost:6379"
